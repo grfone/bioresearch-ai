@@ -3,7 +3,7 @@
 **Status**: investigation complete, remediation shipped. See
 [ADR-003](adr/ADR-003-pluggable-cache-backend.md) for the
 final design and
-[app/infrastructure/cache/](app/infrastructure/cache/) for
+[app/infrastructure/cache/](../app/infrastructure/cache/) for
 the implementation.
 
 **Date investigated**: 2026-08-19
@@ -239,15 +239,15 @@ and limit the operational confusion:
 
 After the investigation, **Option B** was implemented
 and shipped on 2026-08-26. The implementation lives in
-[`app/infrastructure/cache/`](app/infrastructure/cache/):
+[`app/infrastructure/cache/`](../app/infrastructure/cache/):
 
-- [`cache_protocol.py`](app/infrastructure/cache/cache_protocol.py) —
+- [`cache_protocol.py`](../app/infrastructure/cache/cache_protocol.py) —
   `CacheProtocol` defines `get/set/delete/clear_stats` (the
   four operations the abstract-enricher needs).
-- [`in_memory_cache.py`](app/infrastructure/cache/in_memory_cache.py) —
+- [`in_memory_cache.py`](../app/infrastructure/cache/in_memory_cache.py) —
   `InMemoryLRUCache` preserves the original single-worker
   behaviour (the default when `REDIS_URL` is not set).
-- [`redis_cache.py`](app/infrastructure/cache/redis_cache.py) —
+- [`redis_cache.py`](../app/infrastructure/cache/redis_cache.py) —
   `RedisCache` is selected automatically when `REDIS_URL`
   is set in the environment. Hash keys are
   `bioresearch:cache:<doi>`; values are JSON-serialised
