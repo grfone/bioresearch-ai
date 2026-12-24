@@ -133,7 +133,7 @@ executed by a real LangGraph `StateGraph`
 A test asserts that no module under `app/domain` or `app/core`
 imports a framework, so the rule is enforced rather than merely
 documented. See
-[ADR-022](../adr/ADR-022-langgraph-workspace-fsm.md).
+[ADR-022](adr/ADR-022-langgraph-workspace-fsm.md).
 
 ---
 
@@ -289,7 +289,7 @@ Future versions will gradually introduce more components while keeping this flow
 
 This section tracks the substantive work that's landed
 since the first public release. Each bullet maps to one
-or more commits — see the [CHANGELOG](../../CHANGELOG.md)
+or more commits — see the [CHANGELOG](../CHANGELOG.md)
 for the full commit history.
 
 ## 0.1 (initial release, 2026-07-14)
@@ -314,12 +314,12 @@ for the full commit history.
 
 - LangGraph workflow topology (the workspace FSM executes as a
   real `StateGraph` — see
-  [ADR-022](../adr/ADR-022-langgraph-workspace-fsm.md))
+  [ADR-022](adr/ADR-022-langgraph-workspace-fsm.md))
 - WorkspaceOrchestrator runtime
 - **FSM-aware REPORT action** that returns the full
   ReportResponse
 - Recover & Retry CTA on errors (see the audit pattern
-  in [ADR-009](../adr/ADR-009-publishing-state.md))
+  in [ADR-009](adr/ADR-009-publishing-state.md))
 
 ## 0.5
 
