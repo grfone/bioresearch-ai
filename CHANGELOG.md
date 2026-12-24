@@ -501,7 +501,7 @@ the contract. 389/389 backend tests pass.
   real now, so the "PDF" card in the empty-state workflow
   picker drops a file instead of showing the placeholder.
 * **FSM simplification — collapse nine states to four** (see
-  [ADR-017](../docs/adr/ADR-017-three-page-fsm.md)). The FSM
+  [ADR-017](docs/adr/ADR-017-three-page-fsm.md)). The FSM
   is now `INITIAL → INTERMEDIATE → FINAL` plus `ERROR`,
   mapped 1:1 to the three user-facing pages (Home, Workspace,
   Report). The four transient in-flight markers
@@ -512,7 +512,7 @@ the contract. 389/389 backend tests pass.
   collapse to one: `GENERATE`, which runs summary + report +
   PDF + LaTeX in one HTTP call. The cross-paper
   evidence-comparison intermediate (already removed by
-  [ADR-016](../docs/adr/ADR-016-remove-compared-state.md)) is
+  [ADR-016](docs/adr/ADR-016-remove-compared-state.md)) is
   reaffirmed by this change. Wire-format gains a `page: str`
   field on `WorkspaceResponse` so the SPA can route without
   parsing the FSM state. Schema bumps 7 → 8: the
@@ -520,7 +520,7 @@ the contract. 389/389 backend tests pass.
   the pre-error state.
 
 * **Context-aware FSM transitions via callable resolvers**
-  (see [ADR-018](../docs/adr/ADR-018-context-aware-fsm-transitions.md)).
+  (see [ADR-018](docs/adr/ADR-018-context-aware-fsm-transitions.md)).
   Closes the TODO left by ADR-017. The FSM transition table
   now accepts `Callable[[ResearchSession], WorkspaceState]`
   as a target value alongside the fixed `WorkspaceState`
@@ -533,7 +533,7 @@ the contract. 389/389 backend tests pass.
   `force_state` is again reserved for its documented purpose.
 
 * **Citations are a strict subset of workspace.papers**
-  (see [ADR-019](../docs/adr/ADR-019-citation-subset-invariant.md)).
+  (see [ADR-019](docs/adr/ADR-019-citation-subset-invariant.md)).
   Enforces the user's hard rule "the executive reports can
   contain only references available at INTERMEDIATE, not more
   (less is possible, but definitely not more!)" at the entity
@@ -551,7 +551,7 @@ the contract. 389/389 backend tests pass.
   Adds 20 tests pinning the invariant.
 
 * **Bibliography equals workspace.papers** (see
-  [ADR-020](../docs/adr/ADR-020-bibliography-equals-workspace-papers.md)).
+  [ADR-020](docs/adr/ADR-020-bibliography-equals-workspace-papers.md)).
   The user observed that the report mapper was dropping
   workspace papers the LLM chose not to mention in its body
   ("after generating report with 4 references, I still get
