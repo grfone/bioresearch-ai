@@ -11,11 +11,11 @@ and [ADR-014](adr/ADR-014-prometheus-metrics-health-probes.md)).
 bioresearch-ai/
 ├── app/                  # Backend (FastAPI + Python)
 ├── frontend/             # Frontend (React + Vite)
-├── tests/                # pytest suite (806 unit + 35 integration)
+├── tests/                # pytest suite (unit/ + integration/)
 │   ├── unit/
 │   └── integration/
 ├── docs/                 # All documentation
-│   ├── adr/              # 15 Architecture Decision Records
+│   ├── adr/              # 22 Architecture Decision Records
 │   ├── gifs/
 │   ├── images/
 │   ├── architecture.md
@@ -23,14 +23,12 @@ bioresearch-ai/
 │   ├── multi-worker-cache-investigation.md
 │   └── repository.md     # (this file)
 ├── scripts/              # verify-ci.sh, etc.
-├── examples/
-├── notebooks/
 ├── .github/workflows/    # ci.yml — 4 parallel jobs
 ├── bootstrap.py          # Foolproof Docker installer
 ├── main.py               # ASGI entrypoint
 ├── requirements/
 │   ├── minimal-requirements.txt
-│   └── requirements.txt
+│   └── minimal-requirements.txt
 ├── ARCHITECTURE.md
 ├── CHANGELOG.md
 ├── CODE_OF_CONDUCT.md
@@ -42,8 +40,7 @@ bioresearch-ai/
 ├── SECURITY.md
 ├── Dockerfile
 ├── docker-compose.yml
-├── pyproject.toml
-└── pytest.ini
+└── pyproject.toml
 ```
 
 ## Backend — `app/`
@@ -82,8 +79,7 @@ app/
 │   ├── services/
 │   │   ├── __init__.py
 │   │   ├── research_assistant.py
-│   │   ├── workspace_service/  # WorkspaceOrchestrator runtime
-│   │   └── citation_sanitizer.py  # Anti-fabrication guard
+│   │   ├── workspace_service.py  # WorkspaceOrchestrator runtime
 │   │
 │   ├── use_cases/
 │   │   ├── __init__.py
@@ -382,7 +378,7 @@ docs/
   hand-rolled PDF 1.4 generator with reportlab.
 - **`app/infrastructure/llm/title_fallback.py`** is new
   (ADR-013). H1 title fallback for the synthesis LLM.
-- **`app/domain/services/citation_sanitizer.py`** is new
+- **`app/infrastructure/llm/citation_sanitizer.py`** is new
   (ADR-011). Anti-fabrication guard at ingest.
 - **`app/core/enums/workspace_state.py`** now holds a 12-state
   FSM table (was 11 states at 0.1.0; `PUBLISHING` added
