@@ -256,7 +256,7 @@ A snapshot of the work since the first public release:
 - **Observability** — `/metrics` (Prometheus text format) and `/health/sanitizer` + `/health/title-fallback` endpoints expose in-process LLM-safety counters and the title-fallback rate (with a warning log when >50% over a 20-call window)
 - **H1 title fallback** — if the synthesis LLM omits the `# ` heading, we inject one from the first sentence (idempotent) so the report always has a real title (instead of "Untitled" or the body duplicated as the title)
 - **Anti-fabrication sanitizer telemetry** — every call to the citation marker sanitizer is logged + counted, so you can see the running total via `/health/sanitizer` and confirm the guard is doing its job
-- **18 ADRs** documenting the architectural decisions (see [Design decisions](#design-decisions))
+- **22 ADRs** documenting the architectural decisions (see [Design decisions](#design-decisions))
 
 See the [Roadmap](#roadmap) below for what's left.
 
@@ -509,7 +509,7 @@ bioresearch-ai/
 │   ├── architecture.md
 │   ├── ci.md
 │   ├── repository.md
-│   └── adr/                # 18 ADRs (see Design decisions)
+│   └── adr/                # 22 ADRs (see Design decisions)
 
 ├── tests/
 │   ├── unit/               # 845 tests
