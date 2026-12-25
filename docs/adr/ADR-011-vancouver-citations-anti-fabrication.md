@@ -42,7 +42,7 @@ Two changes:
    underline hover:opacity-80`).
 
 2. **Backend sanitizer at ingest** —
-   `app/domain/services/citation_sanitizer.py`
+   `app/infrastructure/llm/citation_sanitizer.py`
    (called from the report-generation path) clamps any
    `[paper:N]` with `N > len(citations)` by either
    dropping the marker (standalone) or filtering the
@@ -103,6 +103,6 @@ markers.
 - Commit `c93db9b fix(report): make Limitations/Future Work citation links bold + underlined`
 - Commit `8cf20a3 fix(report): sanitise LLM-hallucinated citation markers at ingest`
 - Commit `4f7e93a feat(observability): Prometheus /metrics exposition + sanitizer telemetry`
-- `app/domain/services/citation_sanitizer.py`
+- `app/infrastructure/llm/citation_sanitizer.py`
 - `frontend/src/lib/citationLink.ts`
 - `frontend/src/lib/citationRender.tsx`
