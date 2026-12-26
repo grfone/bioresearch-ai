@@ -230,8 +230,8 @@ bioresearch-ai/
         tools/
 
 tests/
-    unit/                 # 806 tests (FSM, citation, PDF, LaTeX, …)
-    integration/          # 35 tests (FSM end-to-end)
+    unit/                 # unit tests (FSM, citation, PDF, LaTeX, …)
+    integration/          # integration tests (FSM end-to-end)
 
 docs/
     images/
@@ -240,10 +240,8 @@ docs/
     ci.md
     repository.md
     multi-worker-cache-investigation.md
-    adr/                  # 9 ADRs
+    adr/                  # 22 ADRs
 
-examples/
-notebooks/
 scripts/                  # verify-ci.sh, etc.
 ```
 
