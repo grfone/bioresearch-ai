@@ -515,7 +515,6 @@ bioresearch-ai/
 │   ├── unit/               # 845 tests
 │   └── integration/        # 38 tests (FSM end-to-end)
 
-├── notebooks/
 ├── scripts/
 └── README.md
 ```
