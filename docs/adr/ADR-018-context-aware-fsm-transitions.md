@@ -195,7 +195,7 @@ Negative / trade-offs:
   imports FSM, not vice versa. The resolver itself is small
   enough (10 lines) that this is acceptable; if more
   resolvers grow to need entity internals, we can move them
-  to a separate `app/core/enums/resolvers.py` module.
+  to a separate `app/core/enums/workspace_state.py` (resolver helpers) module.
 - **No validation that resolvers are pure.** The contract
   is enforced by code review, not by the type system. If a
   future resolver mutates the session, the audit trail will
