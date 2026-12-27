@@ -90,7 +90,7 @@ Every layer touched:
 - **Report mapper** (`report_mapper.py`):
   - No change. Citations are already drawn from `summary.papers_used`, which is now validated to be a subset of `session.papers`. The mapper is downstream of the check.
 
-- **Tests** (`tests/unit/test_research_session.py` and a new `tests/unit/test_citation_subset_invariant.py`):
+- **Tests** (a new `tests/unit/test_citation_subset_invariant.py`):
   - Six new tests pin the invariant.
 
 - **ADR** (`docs/adr/ADR-019-citation-subset-invariant.md` — this file).
