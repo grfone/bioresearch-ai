@@ -324,7 +324,7 @@ tests/
 ```text
 docs/
 
-├── adr/                               # 15 ADRs
+├── adr/                               # 22 ADRs
 │   ├── ADR-001-adopt-clean-architecture.md
 │   ├── ADR-002-adopt-domain-driven-design
 │   ├── ADR-003-pluggable-cache-backend.md
