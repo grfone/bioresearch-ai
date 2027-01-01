@@ -11,7 +11,7 @@ live in [`.github/workflows/ci.yml`](../.github/workflows/ci.yml).
 | `backend-tests` | Install `poppler-utils` + `texlive-latex-*` + `pip install -r requirements/minimal-requirements.txt` + `pytest tests/` | Catches "tests pass with full dev deps but break in the slim Docker image" regressions. PDF text-extraction tests need `pdftotext`; LaTeX live-compile is opt-in via `BIORESEARCH_RUN_LATEX_COMPILE=1`. |
 | `frontend-tests` | `npm ci` + `npm test` + `npm run build` | Validates React components, hooks, and TypeScript models |
 | `docker-build` | `docker build --target backend-minimal` + container smoke test | Validates the Dockerfile builds cleanly AND that the resulting container boots and responds healthy |
-| `integration-redis-tests` | Spins up a real Redis service + `pytest tests/integration/` | Validates the multi-worker cache backend (ADR-003) doesn't fragment across workers |
+| `redis-integration` | Spins up a real Redis service + `pytest tests/integration/` | Validates the multi-worker cache backend (ADR-003) doesn't fragment across workers |
 
 ### Why four separate jobs?
 
@@ -27,7 +27,7 @@ A Dockerfile that builds but whose container crashes
 on startup is similarly invisible from a unit test --
 the docker-build job's smoke test catches that.
 
-The integration-redis-tests job catches a different
+The redis-integration job catches a different
 class of bug entirely: state fragmentation across
 workers. An in-process cache that "works" on a single
 worker but loses entries when the orchestrator is
