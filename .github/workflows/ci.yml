@@ -2,7 +2,7 @@ name: CI
 
 # Continuous integration for bioresearch-ai.
 #
-# Three parallel jobs run on every push to master and on
+# Four parallel jobs run on every push to master and on
 # every pull request targeting master:
 #
 #   1. backend-tests: runs the pytest suite (FSM, citation
@@ -23,6 +23,9 @@ name: CI
 #      force-refresh + clear-cache admin endpoints work.
 #      Catches Dockerfile regressions AND admin endpoint
 #      regressions that unit tests can't.
+#
+#   4. redis-integration: runs tests/integration/ against a real
+#      redis:7-alpine service container (not fakeredis).
 #
 # Total wall-clock target: under 6 minutes on a fresh
 # runner. The docker-build job is the slowest at ~3 min
