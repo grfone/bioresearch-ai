@@ -27,7 +27,7 @@ bioresearch-ai/
 ├── bootstrap.py          # Foolproof Docker installer
 ├── main.py               # ASGI entrypoint
 ├── requirements/
-│   ├── minimal-requirements.txt
+│   ├── local-requirements.txt
 │   └── minimal-requirements.txt
 ├── ARCHITECTURE.md
 ├── CHANGELOG.md
