@@ -179,8 +179,8 @@ app/
 │   │   ├── baichuan_provider.py
 │   │   ├── bytedance_provider.py
 │   │   ├── deepseek_provider.py
-│   │   ├── genimi_provider.py
-│   │   ├── hauwei_provider.py
+│   │   ├── gemini_provider.py
+│   │   ├── huawei_provider.py
 │   │   ├── minimax_provider.py
 │   │   ├── moonshot_provider.py
 │   │   ├── sensetime_provider.py
