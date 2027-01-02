@@ -8,7 +8,7 @@ live in [`.github/workflows/ci.yml`](../.github/workflows/ci.yml).
 
 | Job | What it does | Why |
 |-----|--------------|-----|
-| `backend-tests` | Install `poppler-utils` + `texlive-latex-*` + `pip install -r requirements/minimal-requirements.txt` + `pytest tests/` | Catches "tests pass with full dev deps but break in the slim Docker image" regressions. PDF text-extraction tests need `pdftotext`; LaTeX live-compile is opt-in via `BIORESEARCH_RUN_LATEX_COMPILE=1`. |
+| `backend-tests` | Install `poppler-utils` + `pip install -r requirements/minimal-requirements.txt` + `pytest tests/` | Catches "tests pass with full dev deps but break in the slim Docker image" regressions. PDF text-extraction tests need `pdftotext`; LaTeX live-compile is opt-in via `BIORESEARCH_RUN_LATEX_COMPILE=1`. |
 | `frontend-tests` | `npm ci` + `npm test` + `npm run build` | Validates React components, hooks, and TypeScript models |
 | `docker-build` | `docker build --target backend-minimal` + container smoke test | Validates the Dockerfile builds cleanly AND that the resulting container boots and responds healthy |
 | `redis-integration` | Spins up a real Redis service + `pytest tests/integration/` | Validates the multi-worker cache backend (ADR-003) doesn't fragment across workers |
@@ -40,22 +40,17 @@ this is exercised.
 ### PDF / LaTeX test dependencies
 
 The CI runner on `ubuntu-latest` does NOT ship
-`poppler-utils` (for `pdftotext`) or
-`texlive-latex-extra` (for `textgreek`) by default.
-Both are installed by the `Install poppler-utils
-(for PDF text extraction in tests)` step in
-`backend-tests`:
+`poppler-utils` (for `pdftotext`) by default. It is
+installed by the `Install poppler-utils (for PDF text
+extraction in tests)` step in `backend-tests`:
 
 ```yaml
 - name: Install poppler-utils (for PDF text extraction in tests)
-  run: |
-    sudo apt-get update
-    sudo apt-get install -y --no-install-recommends \
-      poppler-utils \
-      texlive-latex-recommended \
-      texlive-fonts-recommended \
-      texlive-latex-extra
+  run: sudo apt-get update && sudo apt-get install -y --no-install-recommends poppler-utils
 ```
+
+TeX Live is **not** installed on CI, so the LaTeX
+live-compile test is skipped there.
 
 The reportlab PDF tests use
 `_extract_text_or_skip` which gracefully `pytest.skip`s
